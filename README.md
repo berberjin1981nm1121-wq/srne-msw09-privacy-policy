@@ -102,7 +102,6 @@
 
 **a.trading.firm@gmail.com**
 
-（Google Play の「アプリのサポート」にも同じ連絡先を表示します。）
 
 ---
 
