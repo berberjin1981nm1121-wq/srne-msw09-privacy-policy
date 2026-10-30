@@ -1,6 +1,7 @@
 # プライバシーポリシー / Privacy Policy
 
-**最終更新: 2026年9月11日**
+**最終更新: 2026年10月31日**
+
 
 ---
 
@@ -8,7 +9,7 @@
 
 本プライバシーポリシーは、Android アプリ「秒で見太郎」（英語名: SRNE Fast Monitor、パッケージ名 `com.srne.msw09`、以下「本アプリ」）に適用されます。
 
-本アプリは、ユーザーが自宅などの **ローカル Wi‑Fi 上の SRNE 系ハイブリッドインバータ**（および互換機）と **MS-W-09（EyeBond）Wi‑Fi コレクタ** から電力・状態情報を取得し、端末上で表示・記録するためのアプリです。任意で Google Drive 同期、SmartESS／dessmonitor クラウド、Nature Remo E 連携、広告表示、買い切り購入を利用できます。
+本アプリは、ユーザーが自宅などの **ローカル Wi‑Fi 上の SRNE 系ハイブリッドインバータ**（および互換機）と **MS-W-09（EyeBond）Wi‑Fi コレクタ** から電力・状態情報を取得し、端末上で表示・記録するためのアプリです。任意で Google Drive 同期、Nature Remo E 連携、広告表示、買い切り購入を利用できます。
 
 **開発者独自のサーバーへ、利用者を特定する情報や診断ログを自動送信することはありません。** ただし、ユーザーが有効にした第三者サービス（Google、Nature 等）との通信、および端末内への保存は行います（後述）。
 
@@ -17,12 +18,12 @@
 本アプリは、次のような **技術・運用データ** を画面に表示・記録することがあります。
 
 - インバータ／コレクタから取得した電力・電圧・電流・SOC・電力量・システム時刻など
+- インバータの機種名（インバータ自身のレジスタから読み取り、端末内で表示します）
 - ユーザーが入力したコレクタの IP アドレス、接続設定
-- （公式モード時）SmartESS／dessmonitor クラウド上の系列データ
 - （Nature Remo E 登録時）スマートメーター経由の商用電力・買電／売電など
 - （Drive 同期時）上記の監視データのコピー（ユーザーの Google アカウントのアプリ用領域）
 
-ローカル監視は、ユーザーが指定した同一 Wi‑Fi 上のコレクタとの通信で行います。
+ローカル監視は、ユーザーが指定した同一 Wi‑Fi 上のコレクタとの通信で行い、コレクタやインバータの識別番号（PN・シリアル番号）を第三者のサーバーへ送信しません（ユーザーが Drive 同期を有効にした場合を除く）。
 
 ## 2. 端末内に保存する情報
 
@@ -65,7 +66,6 @@
 | Google AdMob | 広告表示（購入済みの場合は非表示） | アプリ利用中 |
 | Google Play 課金 | 「広告を消す＋INV設定変更」の購入・復元 | ユーザー操作時 |
 | Google Drive（アプリデータ） | 監視データのミラー送受信（ユーザーが同期を有効にした場合） | 同期利用中 |
-| SmartESS／dessmonitor | 公式モード時のクラウド系列 | 公式モード利用時 |
 | Nature Cloud | Nature Remo E 登録時のメーターデータ | 登録・利用時 |
 
 ## 6. 第三者サービス
@@ -82,9 +82,9 @@
 
 ユーザーが Drive 同期を有効にした場合、監視データのコピーがユーザーの Google アカウントのアプリ用領域に保存されます。開発者がそのデータを勝手に閲覧する用途ではありません。
 
-### SmartESS / dessmonitor・Nature Remo
+### Nature Remo
 
-ユーザーが各サービスを利用する設定をした場合に限り、それぞれのクラウドと通信します。各サービスのプライバシーポリシーも併せて確認してください。
+ユーザーが Nature Remo E を登録した場合に限り、Nature のクラウドと通信します。Nature のプライバシーポリシーも併せて確認してください。
 
 ## 7. 解析
 
@@ -102,22 +102,23 @@
 
 **a.trading.firm@gmail.com**
 
+（Google Play の「アプリのサポート」にも同じ連絡先を表示します。）
 
 ---
 
 # Privacy Policy for 秒で見太郎 (SRNE Fast Monitor)
 
-**Last updated: September 11, 2026**
+**Last updated: October 31, 2026**
 
 This Privacy Policy applies to the Android app **秒で見太郎** (English title: **SRNE Fast Monitor**, package `com.srne.msw09`, the “App”).
 
-The App monitors a user-configured **SRNE-compatible hybrid inverter** via an **MS-W-09 (EyeBond) Wi‑Fi collector** on the local LAN. Optional features include Google Drive mirroring, SmartESS/dessmonitor cloud (Official mode), Nature Remo E, ads, and a one-time purchase to remove ads and unlock INV setting edits.
+The App monitors a user-configured **SRNE-compatible hybrid inverter** via an **MS-W-09 (EyeBond) Wi‑Fi collector** on the local LAN. Optional features include Google Drive mirroring, Nature Remo E, ads, and a one-time purchase to remove ads and unlock INV setting edits.
 
 **We do not automatically send personally identifying information or diagnostic logs to developer-operated servers.** Data may be stored on the device and, if the user enables them, shared with third-party services described below.
 
 ## 1. Information displayed / processed
 
-Inverter and collector metrics (power, energy, SOC, etc.), connection settings, optional cloud series (Official mode), optional Nature Remo meter data, and Drive-mirrored copies of monitoring data when sync is enabled.
+Inverter and collector metrics (power, energy, SOC, etc.), the inverter model name (read from the inverter itself and shown on the device), connection settings, optional Nature Remo meter data, and Drive-mirrored copies of monitoring data when sync is enabled.
 
 ## 2. Information stored on the device
 
@@ -133,11 +134,11 @@ No continuous GPS tracking, no contact/photo library access for our purposes, an
 
 ## 5. Network communication
 
-Local collector/inverter; Google AdMob; Google Play Billing; Google Drive app data (if enabled); SmartESS/dessmonitor (Official mode); Nature Cloud (if Remo E is registered).
+Local collector/inverter (collector and inverter identification numbers are not sent to third-party servers unless Drive sync is enabled); Google AdMob; Google Play Billing; Google Drive app data (if enabled); Nature Cloud (if Remo E is registered).
 
 ## 6. Third-party services
 
-Google AdMob, Google Play Billing, Google Drive/account, SmartESS/dessmonitor, and Nature Remo as applicable. See each provider’s privacy policy. Ads are not shown after the remove-ads purchase.
+Google AdMob, Google Play Billing, Google Drive/account, and Nature Remo as applicable. See each provider’s privacy policy. Ads are not shown after the remove-ads purchase.
 
 ## 7. Analytics
 
