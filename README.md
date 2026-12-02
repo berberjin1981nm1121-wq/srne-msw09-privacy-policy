@@ -13,7 +13,7 @@
 | インバータ／ドングルから取得した値 | 電力・電圧・電流・SOC・電力量・時刻・設定値・故障コードなど | 端末内。Drive 同期や診断送信に含まれることがある |
 | 機器の識別情報の一部 | 機種名・機種コード、ドングルの PN の末尾4文字など | 診断送信では末尾だけ |
 | 接続・設定 | ドングルの IP アドレス（範囲内）、表示・計測の設定など | 端末内。IP は診断送信では `lan1.…` の形に伏せる |
-| Natur Remo E | 商用電力（W）など | Nature のクラウドに鍵（トークン）だけ送って取得する |
+| Nature Remo E | 商用電力（W）など | Nature のクラウドに鍵（トークン）だけ送って取得する |
 | Google アカウント | Drive 同期用の認証状態 | Google が処理する |
 
 氏名、メールアドレス、位置情報、連絡先、端末の広告 ID は開発者が意図的に収集しません。端末の情報（機種・Android 版）が出るのは、診断の自動送信だけです（第3節）。
@@ -61,6 +61,7 @@ GPS による位置追跡、連絡先・写真ギャラリーへの閲覧、第�
 | Google AdMob | 広告表示（購入済みなら非表示） | アプリ利用中 |
 | Google Play 課金 | 買い切り商品の購入・復元 | ユーザー操作時 |
 | 開発者の診断受付 | 診断の自動送信（同意した場合のみ） | 新しい機種・新しいエラーのとき、1日1回まで |
+| 開発者の受付（協力） | 未確認機種の協力の受付状況の確認と、同意した場合の協力の生データ | 協力の画面を開いたとき・同意したとき |
 
 ## 6. 第三者サービス
 
@@ -143,6 +144,7 @@ No continuous GPS tracking, no contact/photo library access, and no automatic up
 | Google AdMob | Ads (hidden after the remove-ads purchase) | While using the app |
 | Google Play Billing | The one-time purchase and restore | On user action |
 | The developer’s diagnostic receiver | Automatic diagnostic send (opt-in only) | New model / new error, at most once a day |
+| The developer’s receiver (cooperation) | Checking whether cooperation is open for an unconfirmed model, and the cooperation raw data when the user consents | When the cooperation screen opens / on consent |
 
 ## 6. Third-party services
 
