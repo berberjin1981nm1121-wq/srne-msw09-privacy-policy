@@ -36,6 +36,15 @@
 - **送り先と保管**：開発者の Google アカウントの Google Apps Script（受付）が受け取り、開発者の Google Drive に保存します（Google がサービス提供者として処理します）。保存期間は12か月で、その後は自動的に削除します。不具合の調査と機種への対応にだけ使い、第三者へ販売・提供しません。
 - **削除の依頼**：送った日時と端末の機種を添えて、下記の問い合わせ先へご連絡ください。
 
+### 3-3. 協力の生データ（未確認機種で同意した場合のみ）
+
+- **送るとき**：これまでに実績がないインバーターの機種で設定の変更を押そうとしたとき、協力の画面で利用者が同意したときだけ 1 回送ります。画面を開くときに、開発者の受付へ「その機種で協力を受け付けているか・お礼の枠が残っているか」を 1 回だけ聞きます（メーカーのサーバーへはつながりません）。枠が無い・受付終了・返事が無い・お礼を受け取り済みの端末では、協力のお願いは出さず「この機種の設定変更は準備中です」とだけ出します。
+- **送るもの**：その機種の識別（方式と方式内の機種識別）、設定の生値（番地と値）、例外で答えた番地と例外コード、権限の値（変更の前後）、使った項目表の版、端末ごとの乱数 ID（開発者がお礼を 1 端末 1 回に数えるための ID。氏名・メールアドレスなどの個人情報ではありません）。
+- **送らないもの**：利用者が入力したパスワードの数字そのもの、氏名、メールアドレス、位置情報。
+- **送り先と保管**：3-2 と同じ開発者の受付（Google Apps Script）が受け取り、開発者の Google Drive の「協力データ」フォルダに月ごとに保存します（Google がサービス提供者として処理します）。未確認機種への対応（設定変更の照合）だけに使い、第三者へ販売・提供しません。保存期間は12か月で、その後は自動的に削除します。それより前の削除は、下記の問い合わせ先への連絡を受けて行います。
+- **お礼**：受付が「受け取り・お礼あり」と返したときだけ、その端末で Pro（広告を出さない）が解除されます（1 端末 1 回まで）。お礼があっても未確認機種の設定変更はそのままでは使えません（照合して許可リストに入れるまでの間は「準備中です」です）。
+- **削除の依頼**：送った日時と端末の機種を添えて、下記の問い合わせ先へご連絡ください。
+
 開発者は、上記以外の方法でログを取得しません。
 
 ## 4. 意図的に取得しない情報
@@ -107,6 +116,15 @@ Connection/UI settings, local history, diagnostic logs, purchase state, Google s
 - What: the important diagnostic log entries (the inverter model, settings and readings; connection and error records with their times; records of setting changes; crash records) with a 7-day summary, the app version and display language, the phone model and Android version, and whether the phone reads the inverter or views another phone’s data, plus a device list (ID, model, PN tail).
 - Not sent: names, e-mail addresses, location, passwords, monitoring history (energy records themselves), advertising IDs or other device identifiers. The dongle PN is shortened to its last 4 characters and the home-network addresses are shown as `lan1.…`.
 - Where: a Google Apps Script receiver in the developer’s Google account stores it in the developer’s Google Drive (Google processes it as a service provider). Kept for 12 months, then deleted automatically. Used only to fix problems and support more models; never sold or shared.
+- Deletion: contact us with the date/time of sending and the phone model.
+
+**Cooperation raw data (only with consent, unconfirmed models).**
+
+- When: only when the user tries to change a setting on an inverter model with no writing clearance yet and consents on the cooperation screen; sent once. Opening the screen first asks the developer's receiver once whether that model accepts cooperation and has thanks slots left (never a manufacturer's server). If there are no slots, cooperation is closed, there is no reply, or the phone already received the thanks, only “Settings change for this model is being prepared” is shown.
+- What: the model identifier (protocol plus in-protocol identity), raw setting values (address to value), addresses answered with a Modbus exception and the exception code, the permission values before/after, the catalog version, and a random per-device ID used only to count the thanks once per phone (not personal information).
+- Not sent: the password digits the user typed, names, e-mail addresses, location.
+- Where: the same developer's Google Apps Script receiver stores it in the developer's Google Drive folder “協力データ” (Google processes it as a service provider). Kept for 12 months, then deleted automatically. Used only to support unconfirmed models; never sold or shared. Deletion before then is done on request via the contact below.
+- Thanks: only when the receiver replies received-with-thanks does Pro (ads hidden) unlock on that phone (once per phone). Thanks alone does not enable setting changes for unconfirmed models.
 - Deletion: contact us with the date/time of sending and the phone model.
 
 The developer does not obtain logs by any other means.
